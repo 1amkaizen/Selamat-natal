@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marry Christmas 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Mountains+of+Christmas:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .font-christmas {
+            font-family: 'Mountains of Christmas', cursive;
+        }
+
+        @keyframes snow {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10%;
+            color: white;
+            user-select: none;
+            z-index: 50;
+            animation: snow linear infinite;
+            pointer-events: none;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gift-box:hover {
+            transform: translateY(-10px) rotate(5deg);
+        }
+    </style>
+</head>
+
+<body class="bg-[#050a18] text-white overflow-x-hidden">
+
+    <audio id="bg-music" loop>
+        <source
+            src="we-wish-you.mp3"
+            type="audio/mpeg">
+    </audio>
+    
+
+    <div id="welcome-overlay"
+        class="fixed inset-0 z-[100] bg-[#050a18] flex items-center justify-center overflow-hidden transition-all duration-1000">
+    
+        <div class="absolute inset-0">
+            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-red-600/20 blur-[120px] rounded-full"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-600/10 blur-[120px] rounded-full"></div>
+        </div>
+    
+        <div
+            class="relative z-10 glass p-10 md:p-16 rounded-[3rem] border-white/10 shadow-2xl text-center max-w-lg mx-4 transition-all duration-700">
+    
+            <div class="relative inline-block mb-10">
+                <div class="absolute inset-0 bg-red-500 blur-3xl opacity-30 animate-pulse"></div>
+    
+                <div class="relative bg-white/5 p-8 rounded-full border border-white/10 backdrop-blur-sm">
+                    <i class="fa-solid fa-gift text-7xl text-red-500 animate-bounce"></i>
+                    <div
+                        class="absolute top-6 right-6 w-5 h-5 bg-yellow-400 rounded-full border-4 border-[#050a18] animate-ping">
+                    </div>
+                </div>
+            </div>
+    
+            <div class="space-y-4 mb-10">
+                <p class="text-red-500 font-bold tracking-[0.3em] uppercase text-sm">Special Delivery</p>
+                <h2 class="font-christmas text-5xl md:text-6xl text-white drop-shadow-lg">
+                    You have a <span class="text-red-500">Gift!</span>
+                </h2>
+                <p class="text-gray-400 text-lg leading-relaxed">
+                    Seseorang telah mengirimkan pesan hangat dan kejutan Natal khusus untukmu.
+                </p>
+            </div>
+    
+            <button onclick="startExperience()"
+                class="group relative px-12 py-5 bg-red-600 hover:bg-red-700 rounded-2xl font-black tracking-[0.2em] transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_20px_40px_rgba(220,38,38,0.3)] flex items-center justify-center gap-4 mx-auto overflow-hidden">
+                <div
+                    class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000">
+                </div>
+    
+                <span class="relative">BUKA SEKARANG</span>
+                <i class="fa-solid fa-envelope-open-text relative text-xl group-hover:rotate-12 transition-transform"></i>
+            </button>
+    
+            <p class="mt-8 text-xs text-gray-500 italic tracking-widest opacity-50">Click to play music & unlock surprises
+            </p>
+        </div>
+        </div>
+    <div id="snow-container"></div>
+
+    <section class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-red-900/30 via-transparent to-transparent">
+        </div>
+        <div class="relative z-10 text-center">
+            <span
+                class="inline-block px-4 py-1 rounded-full bg-red-500/20 text-red-400 text-sm font-bold mb-4 border border-red-500/30 uppercase tracking-widest">December
+                2025</span>
+            <h1 class="font-christmas text-7xl md:text-9xl mb-6 drop-shadow-2xl">
+                Merry <span class="text-red-500">Christmas</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-gray-400 text-lg md:text-xl leading-relaxed">
+                Menyebarkan kehangatan dan keajaiban Natal langsung ke layar perangkatmu.
+            </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <a href="#gallery"
+                    class="px-8 py-4 bg-white text-slate-900 rounded-full font-bold hover:bg-red-500 hover:text-white transition-all shadow-xl">Jelajahi
+                    Momen</a>
+                <button onclick="toggleMusic()" class="px-8 py-4 glass rounded-full font-bold flex items-center gap-3">
+                    <i id="play-icon" class="fa-solid fa-pause"></i> <span id="btn-text">Music On</span>
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 animate-bounce opacity-50"><i class="fa-solid fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 px-6 bg-white/[0.01]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold mb-4">Galeri Musim Dingin</h2>
+                <p class="text-gray-500">Menangkap keindahan di setiap sudut Natal.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="group relative overflow-hidden rounded-3xl h-80 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?q=80&w=500"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fa-solid fa-heart text-white text-3xl"></i></div>
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl h-80 md:mt-12 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?q=80&w=500"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fa-solid fa-star text-white text-3xl"></i></div>
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl h-80 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?q=80&w=500"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fa-solid fa-snowflake text-white text-3xl"></i></div>
+                </div>
+                <div class="group relative overflow-hidden rounded-3xl h-80 md:mt-12 bg-slate-800">
+                    <img src="https://images.unsplash.com/photo-1511268011861-691ed210aae8?q=80&w=500"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fa-solid fa-gift text-white text-3xl"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-red-600/10">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-12">Klik Kado Untuk Kejutan!</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div onclick="openModal('Kasih Sayang', 'Semoga hatimu selalu hangat dengan cinta dari orang-orang tersayang.', 'text-red-500', 'bg-red-500/20')"
+                    class="glass gift-box p-10 rounded-3xl cursor-pointer transition-all duration-300 border-red-500/30">
+                    <i class="fa-solid fa-box-open text-5xl text-red-500 mb-4"></i>
+                    <p class="font-bold">Kado #1</p>
+                </div>
+                <div onclick="openModal('Keberuntungan 2026', 'Tahun depan akan menjadi tahun penuh pintu kesuksesan untukmu.', 'text-green-500', 'bg-green-500/20')"
+                    class="glass gift-box p-10 rounded-3xl cursor-pointer transition-all duration-300 border-green-500/30">
+                    <i class="fa-solid fa-box-open text-5xl text-green-500 mb-4"></i>
+                    <p class="font-bold">Kado #2</p>
+                </div>
+                <div onclick="openModal('Kesehatan Selalu', 'Kesehatan adalah harta terbaik, semoga kamu sehat lahir dan batin.', 'text-blue-500', 'bg-blue-500/20')"
+                    class="glass gift-box p-10 rounded-3xl cursor-pointer transition-all duration-300 border-blue-500/30">
+                    <i class="fa-solid fa-box-open text-5xl text-blue-500 mb-4"></i>
+                    <p class="font-bold">Kado #3</p>
+                </div>
+            </div>
+        </div>
+        </section>
+
+    <section class="py-24 px-6">
+        <div
+            class="max-w-4xl mx-auto glass rounded-[3rem] p-12 text-center border-yellow-500/20 shadow-[0_0_50px_rgba(234,179,8,0.1)]">
+            <h2 class="text-3xl font-bold mb-10 uppercase tracking-[0.2em] text-yellow-500">Menuju Tahun Baru 2026</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-black/40 p-6 rounded-2xl border border-white/5">
+                    <span id="days" class="text-5xl font-black block">00</span>
+                    <span class="text-xs text-gray-500 uppercase tracking-widest mt-2 block">Hari</span>
+                </div>
+                <div class="bg-black/40 p-6 rounded-2xl border border-white/5">
+                    <span id="hours" class="text-5xl font-black block">00</span>
+                    <span class="text-xs text-gray-500 uppercase tracking-widest mt-2 block">Jam</span>
+                </div>
+                <div class="bg-black/40 p-6 rounded-2xl border border-white/5">
+                    <span id="minutes" class="text-5xl font-black block">00</span>
+                    <span class="text-xs text-gray-500 uppercase tracking-widest mt-2 block">Menit</span>
+                </div>
+                <div class="bg-black/40 p-6 rounded-2xl border border-white/5">
+                    <span id="seconds" class="text-5xl font-black block text-red-500">00</span>
+                    <span class="text-xs text-gray-500 uppercase tracking-widest mt-2 block">Detik</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="wish" class="py-24 px-6 bg-white/[0.02]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold mb-4 uppercase tracking-tighter">Blessing & Hope</h2>
+                <div class="w-24 h-1 bg-red-500 mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
+                    <i class="fa-solid fa-heart text-red-500 text-3xl mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Kedamaian</h3>
+                    <p class="text-gray-400">Semoga damai sejahtera selalu menyertai setiap langkahmu.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
+                    <i class="fa-solid fa-star text-green-500 text-3xl mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Cahaya</h3>
+                    <p class="text-gray-400">Jadilah terang bagi sesama di tahun yang baru nanti.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
+                    <i class="fa-solid fa-snowflake text-blue-500 text-3xl mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Kemurnian</h3>
+                    <p class="text-gray-400">Hati yang bersih membawa kebahagiaan yang abadi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 flex justify-center">
+        <div
+            class="max-w-4xl w-full glass p-10 md:p-16 rounded-[3rem] text-center border-red-500/20 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 opacity-5 rotate-12"><i
+                    class="fa-solid fa-snowflake text-[200px]"></i></div>
+            <h2 class="font-christmas text-5xl mb-8 text-red-500">Pesan Spesial</h2>
+            <p class="text-xl md:text-2xl text-gray-200 italic leading-relaxed mb-10">
+                "Terima kasih telah menjadi bagian dari cerita hidupku tahun ini. Selamat merayakan Natal dengan penuh
+                sukacita!"
+            </p>
+
+        </div>
+    </section>
+
+    <section class="py-24 px-6 relative overflow-hidden">
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-yellow-500/10 blur-[100px] rounded-full">
+        </div>
+    
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-4xl font-extrabold mb-6 uppercase tracking-widest">Mari Bersulang!</h2>
+            <p class="text-gray-400 mb-12 max-w-lg mx-auto">Klik gelas di bawah ini untuk merayakan momen Natal & Tahun Baru
+                2026 bersama secara virtual.</p>
+    
+            <div class="flex justify-center items-center gap-12 mb-10">
+                <div id="glass-left" class="text-7xl md:text-8xl transition-all duration-500 transform -rotate-12">
+                    🥂
+                </div>
+            </div>
+    
+            <button onclick="cheersEffect()"
+                class="px-10 py-4 glass border-yellow-500/30 text-yellow-500 rounded-full font-bold hover:bg-yellow-500 hover:text-black transition-all shadow-[0_0_20px_rgba(234,179,8,0.2)] active:scale-90">
+                CHEERS! <i class="fa-solid fa-champagne-glasses ml-2"></i>
+            </button>
+    
+            <div class="mt-8">
+                <p class="text-sm text-gray-500 uppercase tracking-[0.3em]">Total Cheers: <span id="cheers-count"
+                        class="text-yellow-500 font-bold">2,025</span></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 text-center border-t border-white/10 bg-[#030712] relative overflow-hidden">
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-red-500/50 to-transparent">
+        </div>
+    
+        <div class="flex justify-center gap-8 mb-8">
+            <a href="#" class="group relative text-gray-400 hover:text-red-500 transition-all duration-300">
+                <i class="fa-brands fa-instagram text-2xl"></i>
+                <span
+                    class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">Instagram</span>
+            </a>
+            <a href="#" class="group relative text-gray-400 hover:text-green-500 transition-all duration-300">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span
+                    class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">WhatsApp</span>
+            </a>
+            <a href="mailto:contact@aigoretech.cloud"
+                class="group relative text-gray-400 hover:text-blue-400 transition-all duration-300">
+                <i class="fa-solid fa-envelope text-2xl"></i>
+                <span
+                    class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">Email</span>
+            </a>
+        </div>
+    
+        <div class="space-y-4">
+            <p class="text-gray-500 text-xs tracking-[0.4em] uppercase">Merry Christmas & Happy New Year 2026</p>
+    
+            <div class="pt-4">
+                <p class="text-sm text-gray-400 font-light">
+                    Crafted with <i class="fa-solid fa-heart text-red-600 animate-pulse mx-1"></i> by
+                    <a href="https://aigoretech.cloud" target="_blank"
+                        class="text-white font-bold hover:text-red-500 transition-colors duration-300 underline decoration-red-500/30 underline-offset-4">
+                        AigoreTech
+                    </a>
+                </p>
+                <a href="https://aigoretech.cloud" target="_blank"
+                    class="text-[10px] text-gray-600 hover:text-gray-400 transition-all mt-2 inline-block tracking-widest">
+                    WWW.AIGORETECH.CLOUD
+                </a>
+            </div>
+        </div>
+    </footer>
+
+
+    <div id="gift-modal"
+        class="fixed inset-0 z-[200] flex items-center justify-center p-6 opacity-0 pointer-events-none transition-all duration-500">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-md"></div>
+    
+        <div class="relative glass max-w-sm w-full p-10 rounded-[2.5rem] text-center border-white/20 shadow-[0_0_50px_rgba(220,38,38,0.3)] transform scale-90 transition-all duration-500"
+            id="modal-card">
+            <div id="modal-icon-container"
+                class="w-24 h-24 rounded-full mx-auto flex items-center justify-center text-4xl mb-6 shadow-lg">
+                <i id="modal-icon" class="fa-solid fa-gift"></i>
+            </div>
+            <h3 id="modal-title" class="text-2xl font-bold mb-2">Surprise!</h3>
+            <p id="modal-message" class="text-gray-300 leading-relaxed mb-8"></p>
+            <button onclick="closeModal()"
+                class="w-full py-4 bg-white text-slate-950 rounded-2xl font-bold hover:bg-red-500 hover:text-white transition-all shadow-lg active:scale-95">
+                Terima Kasih! <i class="fa-solid fa-check ml-2"></i>
+            </button>
+        </div>
+        </div>
+
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const playIcon = document.getElementById('play-icon');
+        const btnText = document.getElementById('btn-text');
+
+        function startExperience() {
+            document.getElementById('welcome-overlay').classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('overflow-hidden');
+            music.play();
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                playIcon.classList.replace('fa-play', 'fa-pause');
+                btnText.innerText = "Music On";
+            } else {
+                music.pause();
+                playIcon.classList.replace('fa-pause', 'fa-play');
+                btnText.innerText = "Music Off";
+            }
+        }
+
+        function createSnow() {
+            const container = document.getElementById('snow-container');
+            const flake = document.createElement('div');
+            flake.classList.add('snowflake');
+            const icons = ['fa-snowflake', 'fa-certificate', 'fa-asterisk'];
+            flake.innerHTML = `<i class="fa-solid ${icons[Math.floor(Math.random() * icons.length)]}"></i>`;
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = Math.random() * 3 + 4 + 's';
+            flake.style.opacity = Math.random();
+            flake.style.fontSize = Math.random() * 15 + 10 + 'px';
+            container.appendChild(flake);
+            setTimeout(() => flake.remove(), 7000);
+        }
+        setInterval(createSnow, 100);
+
+        function updateCountdown() {
+            const nextYear = new Date('January 1, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const gap = nextYear - now;
+            const second = 1000, minute = second * 60, hour = minute * 60, day = hour * 24;
+            document.getElementById('days').innerText = Math.floor(gap / day);
+            document.getElementById('hours').innerText = Math.floor((gap % day) / hour);
+            document.getElementById('minutes').innerText = Math.floor((gap % hour) / minute);
+            document.getElementById('seconds').innerText = Math.floor((gap % minute) / second);
+        }
+        setInterval(updateCountdown, 1000);
+
+        // Modal Logic
+            function openModal(title, message, colorClass, bgClass) {
+                const modal = document.getElementById('gift-modal');
+                const modalCard = document.getElementById('modal-card');
+                const modalIconCont = document.getElementById('modal-icon-container');
+                const modalIcon = document.getElementById('modal-icon');
+
+                // Set Content
+                document.getElementById('modal-title').innerText = title;
+                document.getElementById('modal-message').innerText = message;
+
+                // Set Styling
+                modalIconCont.className = `w-24 h-24 rounded-full mx-auto flex items-center justify-center text-4xl mb-6 shadow-lg ${bgClass} ${colorClass}`;
+
+                // Show Modal with Animation
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalCard.classList.remove('scale-90');
+                modalCard.classList.add('scale-100');
+            }
+
+            function closeModal() {
+                const modal = document.getElementById('gift-modal');
+                const modalCard = document.getElementById('modal-card');
+
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modalCard.classList.remove('scale-100');
+                modalCard.classList.add('scale-90');
+            }
+
+            let cheersCount = 2025;
+
+                function cheersEffect() {
+                    const glass = document.getElementById('glass-left');
+                    const countDisplay = document.getElementById('cheers-count');
+
+                    // Animasi Gelas Benturan
+                    glass.classList.add('scale-125', 'rotate-0');
+
+                    // Update Counter (Simulasi)
+                    cheersCount++;
+                    countDisplay.innerText = cheersCount.toLocaleString();
+
+                    // Reset Animasi
+                    setTimeout(() => {
+                        glass.classList.remove('scale-125', 'rotate-0');
+                    }, 300);
+
+                    // Tambahkan Efek Konfeti Kecil (Opsional)
+                    createMiniStars();
+                }
+
+                // Fungsi tambahan untuk partikel bintang saat klik cheers
+                function createMiniStars() {
+                    for (let i = 0; i < 5; i++) {
+                        const star = document.createElement('div');
+                        star.innerHTML = '✨';
+                        star.className = 'fixed z-[150] pointer-events-none animate-ping';
+                        star.style.left = (window.innerWidth / 2 + (Math.random() * 100 - 50)) + 'px';
+                        star.style.top = (window.innerHeight / 2 + (Math.random() * 100 - 50)) + 'px';
+                        document.body.appendChild(star);
+                        setTimeout(() => star.remove(), 1000);
+                    }
+                }
+    </script>
+</body>
+
+</html>
